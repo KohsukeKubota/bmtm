@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+
+# Experiment outputs
+outputs/
+results*/
+runs/
+experiments/outputs/
+experiments/figures/
+
+# CmdStan build artifacts (compiled model executables and intermediates)
+src/bmtm/stan/*
+!src/bmtm/stan/*.stan
+*.hpp
+*.o
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

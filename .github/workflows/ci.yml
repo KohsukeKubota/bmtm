@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked --extra experiments
+      - name: Lint
+        run: uv run ruff check .
+      - name: Fast tests
+        run: uv run pytest -q --tb=short
+
+  smoke:
+    # One end-to-end MCMC test on Linux, with a cached CmdStan installation.
+    name: smoke (ubuntu-latest, CmdStan)
+    runs-on: ubuntu-latest
+    env:
+      CMDSTAN_VERSION: "2.36.0"
+      SMOKE_TEST: tests/test_stan_models.py::test_inside_mix_hier_recovers_parameters
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Cache CmdStan
+        uses: actions/cache@v4
+        with:
+          path: ~/.cmdstan
+          key: cmdstan-${{ runner.os }}-${{ env.CMDSTAN_VERSION }}
+      - name: Install CmdStan
+        run: |
+          if [ ! -d "$HOME/.cmdstan/cmdstan-${CMDSTAN_VERSION}" ]; then
+            uv run python -m cmdstanpy.install_cmdstan --version "${CMDSTAN_VERSION}" --cores 4
+          fi
+      - name: Smoke test
+        run: uv run pytest -q --tb=short -m slow "${SMOKE_TEST}"

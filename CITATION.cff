@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "bmtm: Bayesian mixture modeling for causal inference under threshold manipulation"
+abstract: >-
+  Independent reimplementation of BMTM and HBMTM, Bayesian mixture models for
+  estimating the causal effect of thresholds under manipulation, with
+  heterogeneous effects across subgroups.
+type: software
+authors:
+  - family-names: Kubota
+    given-names: Kohsuke
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/KohsukeKubota/bmtm"
+keywords:
+  - causal inference
+  - bunching
+  - threshold manipulation
+  - Bayesian mixture model
+  - heterogeneous treatment effects
+preferred-citation:
+  type: conference-paper
+  title: "Causal Inference Under Threshold Manipulation: Bayesian Mixture Modeling and Heterogeneous Treatment Effects"
+  authors:
+    - family-names: Kubota
+      given-names: Kohsuke
+    - family-names: Sugasawa
+      given-names: Shonosuke
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  volume: 40
+  issue: 43
+  start: 36688
+  end: 36695
+  year: 2026
+  doi: "10.1609/aaai.v40i43.40993"
+  identifiers:
+    - type: doi
+      value: "10.1609/aaai.v40i43.40993"
+    - type: other
+      value: "arXiv:2509.19814"
+      description: arXiv preprint
+  url: "https://arxiv.org/abs/2509.19814"

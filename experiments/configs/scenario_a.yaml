@@ -1,0 +1,17 @@
+# Simulation study of the paper (Sec. 5, Appendix C), scenario (A).
+# Scenarios A and B share base_seed (common random numbers), so replication r
+# has the same group parameters except pi_g, and the same true effects Delta_g.
+scenario: A
+n_replications: 100
+base_seed: 2026
+sampler:            # NUTS settings of Table 1 (per fit)
+  chains: 4
+  warmup: 3000
+  draws: 3000
+  adapt_delta: 0.8
+rdd_window: 10      # half window w of the RDD baseline: [K - w, K) and [K, K + w]
+hdi_prob: 0.9       # probability content of the HDI (alpha = 1 - hdi_prob)
+# Definition of the estimates (see README, Notes). bunching_mean is used for
+# the true effects of the DGP as well, so truth and estimates always agree.
+bunching_mean: untruncated   # bunching term of Delta: untruncated | truncated
+effect_theta: draws          # theta in Delta: draws | posterior_mean
