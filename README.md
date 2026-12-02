@@ -13,7 +13,7 @@ our AAAI 2026 paper.
 
 > Kohsuke Kubota, Shonosuke Sugasawa.
 > **Causal Inference Under Threshold Manipulation: Bayesian Mixture Modeling and Heterogeneous Treatment Effects.**
-> *AAAI 2026.* [[paper]](https://doi.org/10.1609/aaai.v40i43.40993) [[arXiv]](https://arxiv.org/abs/2509.19814)
+> *AAAI 2026.* [[paper]](https://doi.org/10.1609/aaai.v40i43.40993) [[arXiv]](https://arxiv.org/abs/2509.19814) [[project page]](https://kkubota.com/publication/aaai2026causal/)
 
 The code was written anew for this release, following the paper, rather than
 taken from the research code behind the published experiments. It reproduces
