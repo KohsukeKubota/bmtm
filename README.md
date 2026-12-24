@@ -6,10 +6,12 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-This repository contains **`bmtm`**, a Python and Stan implementation of the
-Bayesian mixture models for threshold manipulation (BMTM and its hierarchical
-version HBMTM), together with the code to reproduce the simulation study of
-our AAAI 2026 paper.
+**`bmtm`** estimates how a reward threshold changes spending when customers
+bunch near the cutoff. The Python and Stan implementation fits a Bayesian
+mixture model (BMTM) for one population or a hierarchical model (HBMTM)
+for heterogeneous treatment effects across groups.
+
+[Fit the five-group example](examples/quickstart.py) · [Compare models](#results-at-a-glance) · [Reproduce the simulations](#reproducing-the-paper) · [Cite the paper](#citation)
 
 > Kohsuke Kubota, Shonosuke Sugasawa.
 > **Causal Inference Under Threshold Manipulation: Bayesian Mixture Modeling and Heterogeneous Treatment Effects.**
